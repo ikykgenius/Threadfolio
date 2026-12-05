@@ -1,0 +1,405 @@
+.paper {
+  --paper: #fff;
+  --ink: #19251f;
+  --muted: #525e56;
+  --rule: #dce2da;
+  --accent: #22664d;
+  --soft: #eef3ee;
+  --code: #f2f5f1;
+  --kw: #704091;
+  --string: #18725b;
+  --number: #995114;
+  --comment: #526c5d;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    var(--body-size, 16px)/1.48 Arial,
+    "Noto Sans",
+    sans-serif;
+  overflow-wrap: anywhere;
+  text-align: start;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.paper.dark {
+  --paper: #19221f;
+  --ink: #ecf1e9;
+  --muted: #aec2b6;
+  --rule: #435048;
+  --accent: #a2d8b6;
+  --soft: #29382f;
+  --code: #253029;
+  --kw: #d9b7fa;
+  --string: #9ce1c4;
+  --number: #ffd39d;
+  --comment: #a6b9a9;
+  color-scheme: dark;
+}
+.paper.family-serif {
+  font-family: Georgia, "Noto Serif", serif;
+}
+.paper.family-mono {
+  font-family: Consolas, "Liberation Mono", monospace;
+}
+.paper * {
+  box-sizing: border-box;
+}
+.paper .doc-title {
+  font:
+    600 2.24em/1.12 Georgia,
+    "Noto Serif",
+    serif;
+  letter-spacing: -0.035em;
+  margin: 0 0 0.42em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.paper .doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28em 1.1em;
+  color: var(--muted);
+  font-size: 0.77em;
+  line-height: 1.6;
+  margin: 0 0 0.9em;
+}
+.paper .contents {
+  border-block: 1px solid var(--rule);
+  margin: 1.5em 0;
+  padding: 1em 0;
+  font-size: 0.88em;
+}
+.paper .contents ol {
+  margin: 0.4em 0 0;
+  padding-inline-start: 1.6em;
+}
+.paper .turn {
+  border-block-start: 1px solid var(--rule);
+  padding: 0.85em 0;
+  scroll-margin: 1em;
+}
+.paper .turn-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  break-after: avoid;
+  margin: 0 0 0.65em;
+  color: var(--accent);
+  font:
+    600 0.81em/1.4 Arial,
+    sans-serif;
+}
+.paper .role-icon {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.55em;
+  height: 1.55em;
+  border-radius: 0.38em;
+  background: var(--soft);
+  font-size: 0.94em;
+}
+.paper .role-user .role-icon {
+  font-size: 0.78em;
+}
+.paper .stamp {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.9em;
+}
+.paper .message-body {
+  min-width: 0;
+}
+.paper .message-body > :first-child,
+.paper .message-body div > :first-child {
+  margin-block-start: 0;
+}
+.paper .message-body > :last-child,
+.paper .message-body div > :last-child {
+  margin-block-end: 0;
+}
+.paper p,
+.paper blockquote,
+.paper pre,
+.paper figure,
+.paper dl,
+.paper table {
+  margin: 0.5em 0;
+}
+.paper h1,
+.paper h2,
+.paper h3,
+.paper h4,
+.paper h5,
+.paper h6 {
+  line-height: 1.25;
+  break-after: avoid;
+  margin: 0.85em 0 0.35em;
+}
+/* Explicit heading levels give the same measure in the studio and the exported page. */
+.paper .message-body h1 {
+  font-size: 1.55em;
+  letter-spacing: -0.025em;
+}
+.paper .message-body h2 {
+  font-size: 1.34em;
+  color: var(--accent);
+  letter-spacing: -0.018em;
+}
+.paper .message-body h3 {
+  font-size: 1.08em;
+}
+.paper .message-body h4,
+.paper .message-body h5,
+.paper .message-body h6 {
+  font-size: 1em;
+}
+.paper li > p,
+.paper :is(th, td) > p {
+  margin-block: 0.12em;
+}
+.paper :is(th, td) > :first-child {
+  margin-block-start: 0;
+}
+.paper :is(th, td) > :last-child {
+  margin-block-end: 0;
+}
+.paper .layout-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: 0.6em;
+  margin-block: 0.6em;
+}
+.paper .layout-grid > .grid-cell {
+  border: 1px solid var(--rule);
+  border-radius: 0.35em;
+  padding: 0.55em 0.7em;
+  min-width: 0;
+}
+.paper .layout-grid > .grid-cell > :first-child {
+  margin-block-start: 0;
+}
+.paper .layout-grid > .grid-cell > :last-child {
+  margin-block-end: 0;
+}
+.paper .formula math {
+  font-size: 1.06em;
+}
+.paper .formula math mtd {
+  padding-block: 0.27em;
+}
+.paper .formula-line {
+  display: block;
+  padding-block: 0.14em;
+}
+.paper .formula.display + .formula.display {
+  margin-block-start: 0.6em;
+}
+.paper .message-body figure {
+  break-inside: avoid;
+}
+.paper .message-body figcaption {
+  font-size: 0.86em;
+  color: var(--muted);
+  margin-block-start: 0.3em;
+}
+.paper .export-diagram {
+  width: min(100%, 39em);
+  margin-inline: auto;
+}
+.paper tbody tr:nth-child(even) {
+  background-color: color-mix(in srgb, var(--soft) 36%, var(--paper));
+}
+.paper th {
+  color: var(--accent);
+  font-weight: 650;
+}
+.paper ul,
+.paper ol {
+  margin: 0.5em 0;
+  padding-inline-start: 1.65em;
+}
+.paper li + li {
+  margin-block-start: 0.2em;
+}
+.paper a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.13em;
+}
+.paper .citation {
+  font-size: 0.86em;
+}
+.paper hr {
+  border: 0;
+  border-block-start: 1px solid var(--rule);
+}
+.paper code,
+.paper kbd {
+  font-family: Consolas, "Liberation Mono", monospace;
+  font-size: 0.89em;
+}
+.paper :not(pre) > code,
+.paper kbd {
+  background: var(--code);
+  border-radius: 0.25em;
+  padding: 0.05em 0.22em;
+}
+.paper .code-block {
+  padding: 0.85em 1em;
+  border: 1px solid var(--rule);
+  border-radius: 0.4em;
+  background: var(--code);
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+  line-height: 1.45;
+}
+.paper .code-block code {
+  font-size: 0.87em;
+}
+.paper .code-lang {
+  display: block;
+  font:
+    600 0.68em/1.2 Arial,
+    sans-serif;
+  color: var(--muted);
+  margin: 0 0 0.7em;
+}
+.paper .tok-keyword {
+  color: var(--kw);
+  font-weight: 600;
+}
+.paper .tok-string {
+  color: var(--string);
+}
+.paper .tok-number {
+  color: var(--number);
+}
+.paper .tok-comment {
+  color: var(--comment);
+  font-style: italic;
+}
+.paper blockquote,
+.paper .part-thoughts {
+  border-inline-start: 0.18em solid var(--rule);
+  padding-inline-start: 0.85em;
+  color: var(--muted);
+  margin: 0.5em 0;
+}
+.paper blockquote {
+  border-inline-start: 3px solid var(--accent);
+  background: var(--soft);
+  border-radius: 0 0.25em 0.25em 0;
+  padding: 0.42em 0.85em;
+  color: var(--ink);
+}
+.paper blockquote > :first-child {
+  margin-block-start: 0;
+}
+.paper blockquote > :last-child {
+  margin-block-end: 0;
+}
+.paper .raw {
+  white-space: pre-wrap;
+}
+.paper .formula {
+  font-family: "Cambria Math", "STIX Two Math", math, serif;
+}
+.paper .formula.display {
+  text-align: center;
+  margin: 0.55em 0;
+  line-height: 1.65;
+  break-inside: avoid;
+}
+.paper table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92em;
+  table-layout: auto;
+}
+.paper td,
+.paper th {
+  padding: 0.38em 0.55em;
+  border: 1px solid var(--rule);
+  vertical-align: top;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.paper th {
+  background: var(--soft);
+}
+.paper thead {
+  display: table-header-group;
+}
+.paper tr {
+  break-inside: avoid;
+}
+.paper .export-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  max-height: 52em;
+  object-fit: contain;
+  object-position: left center;
+  margin: 0.6em 0;
+}
+.paper .image-link {
+  display: inline-block;
+  border: 1px dashed var(--rule);
+  border-radius: 0.3em;
+  padding: 0.3em 0.6em;
+}
+.paper .message-check {
+  width: 16px;
+  height: 16px;
+  margin: 0 0.22em 0 0;
+  accent-color: #286249;
+  cursor: pointer;
+}
+.paper .excluded .message-body,
+.paper .excluded .speaker {
+  opacity: 0.36;
+}
+@media print {
+  .paper .new-page {
+    break-before: page;
+  }
+  .paper .turn {
+    break-inside: auto;
+  }
+  .paper p,
+  .paper li {
+    orphans: 2;
+    widows: 2;
+  }
+  .paper .export-image {
+    max-height: 175mm;
+  }
+}
+
+.paper .doc-title {
+  font-family: var(--title-face, Georgia, serif);
+}
+.paper.blueprint .doc-title,
+.paper.graphite .doc-title {
+  letter-spacing: -0.055em;
+}
+.paper.parchment .doc-title,
+.paper.sakura .doc-title {
+  font-style: italic;
+}
+.paper:is(.midnight, .tidal) .doc-title {
+  letter-spacing: -0.055em;
+  font-weight: 720;
+}
+.paper:is(.blueprint, .graphite) .turn {
+  border-block-start: 2px solid var(--accent);
+}
+.paper:is(.parchment, .sakura) .turn {
+  border-block-start: 3px double var(--rule);
+}
+.paper .contents {
+  border-color: var(--rule);
+}

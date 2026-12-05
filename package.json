@@ -1,0 +1,11 @@
+{
+  "name": "threadfolio",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Local ChatGPT conversation export studio",
+  "license": "MIT",
+  "scripts": {
+    "test": "node tests/formatting.mjs"
+  }
+}

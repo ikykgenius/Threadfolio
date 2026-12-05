@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuO4XENF+XyN4CFE7JrT9uN9elr0S8YTf1fa9ZaVjEehxFQZqz0wiipd0P9E+7/sk7fe2JlIRL/3Time76rS8BPBnAU22Q3bQAaC5+v7xhsKAzYeWhI3tU2qn7t/8rgqvJxKDjBiSDJB7L0VMRuIpntYM/eQC/kTcLnTCpQlDTJlE1AnwuVX+nTUZwNwsdV5rEpXlbEUJq4NKxLnnkg4e9VtoWIl/7gXT4+QQx+mlQYJ9yoDbJ3vCg+o0+DDo4M4+v2YWJn4Ox/wvvFt9bAma5hGY7G8dJKCPCr3+wdlofugAorHG3cg+xlbvUJewQ5okYR+ak/a90Saa+78VHOGR4wIDAQAB",
+  "name": "Threadfolio — Chat Exporter",
+  "version": "1.2.0",
+  "description": "Select ChatGPT messages and export them as PDF, PNG, HTML, EPUB, Markdown, text, JSON or CSV on your device.",
+  "minimum_chrome_version": "131",
+  "permissions": ["storage", "downloads", "scripting", "activeTab"],
+  "host_permissions": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+  "action": {
+    "default_title": "Open Threadfolio",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "options_ui": { "page": "studio.html?settings", "open_in_tab": true },
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+      "js": ["words.js", "reader.js", "chat.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "open-pdf": {
+      "suggested_key": { "default": "Alt+Shift+P" },
+      "description": "Prepare a PDF of the current ChatGPT conversation"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'self'; img-src 'self' data: blob:; media-src 'none'; frame-src 'none'; base-uri 'none';"
+  }
+}

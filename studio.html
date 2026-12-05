@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Threadfolio</title>
+    <link rel="icon" href="icons/32.png" />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="report.css" />
+    <script defer src="words.js"></script>
+    <script type="module" src="studio.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <header class="appbar">
+        <div class="identity">
+          <img src="icons/48.png" width="33" height="33" alt="" /><b>Threadfolio</b>
+        </div>
+        <div class="appbar-end">
+          <button id="preferences" type="button" class="plain">
+            <span class="gear" aria-hidden="true">⚙</span><span data-i="prefs"></span>
+          </button>
+        </div>
+      </header>
+      <div class="desk">
+        <aside class="sidebar">
+          <h1 data-i="studio"></h1>
+          <h2 data-i="format"></h2>
+          <div class="format-grid" id="formats"></div>
+          <section id="theme-section" aria-labelledby="theme-label">
+            <div class="theme-caption">
+              <h2 id="theme-label" data-i="theme"></h2>
+              <span id="theme-name"></span>
+            </div>
+            <div id="swatches"></div>
+          </section>
+          <div class="file-fields">
+            <label class="field"
+              ><span data-i="filename"></span
+              ><span class="filename-wrap"
+                ><input id="filename" type="text" maxlength="110" dir="auto" /><span
+                  id="extension"
+                ></span></span
+            ></label>
+            <label class="field"
+              ><span data-i="title"></span><input id="title" type="text" maxlength="300" dir="auto"
+            /></label>
+          </div>
+          <details class="panel" id="content-panel">
+            <summary data-i="content"></summary>
+            <div id="content-options"></div>
+          </details>
+          <details class="panel" id="layout-panel">
+            <summary data-i="layout"></summary>
+            <div id="layout-options"></div>
+            <div class="profile-controls">
+              <select id="profile-list"></select
+              ><button type="button" id="apply-profile"></button
+              ><button type="button" id="delete-profile"></button>
+              <input id="profile-name" maxlength="60" autocomplete="off" /><button
+                type="button"
+                id="save-profile"
+              ></button>
+            </div>
+          </details>
+          <button type="button" id="action" class="primary" disabled></button>
+          <button type="button" id="native-print" class="plain print-choice" hidden></button>
+          <p id="status" role="status" aria-live="polite"></p>
+        </aside>
+        <main class="workarea">
+          <div class="sourcebar">
+            <div class="source-info">
+              <i class="source-dot" aria-hidden="true"></i><span id="source"></span>
+            </div>
+            <div class="source-actions">
+              <button type="button" id="refresh" class="plain" data-i="refresh" hidden></button
+              ><button type="button" id="full" class="plain" data-i="full" hidden></button>
+            </div>
+          </div>
+          <div class="tools" hidden id="preview-tools">
+            <div id="views" class="tabs"></div>
+            <span id="count" aria-live="polite"></span>
+            <div id="presets" class="chips"></div>
+          </div>
+          <div id="reader-tools" hidden>
+            <input id="find" type="search" autocomplete="off" />
+            <span id="hits" role="status"></span>
+            <button id="only-matches" type="button" hidden></button>
+            <select id="outline" hidden></select>
+          </div>
+          <p id="document-stats" hidden></p>
+          <p id="warning" class="warning" role="status" hidden></p>
+          <div id="preview"></div>
+        </main>
+      </div>
+    </div>
+    <dialog id="dialog">
+      <div class="dialog-head">
+        <h2 data-i="prefs"></h2>
+        <button class="x" id="close-dialog" type="button">×</button>
+      </div>
+      <div id="prefs-body"></div>
+    </dialog>
+    <div id="print-mount"></div>
+  </body>
+</html>
